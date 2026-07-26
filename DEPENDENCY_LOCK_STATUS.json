@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "python_target": "3.12",
+  "complete_transitive_lock": false,
+  "hashes_required": false,
+  "generated_by": "direct-pin-release-candidate",
+  "reason": "A complete transitive hash lock must be generated and verified in a connected Python 3.12 Linux environment before production attestation."
+}

@@ -1,0 +1,107 @@
+{
+  "version": "8.15.0",
+  "release_channel": "candidate",
+  "created_at": "2026-07-26T20:13:36.822459+00:00",
+  "source_sha256": "d6e0fb37e6e9f13ad3eb888be02c418b9eb26e7f09d0f6befd3d37fe6fdc98ff",
+  "commit_sha": "unavailable",
+  "docker_image_digest": null,
+  "platform": "Linux-6.12.13-x86_64-with-glibc2.41",
+  "python": "3.13.5",
+  "python_implementation": "CPython",
+  "pip": "pip 25.1.1 from /opt/pyvenv/lib/python3.13/site-packages/pip (python 3.13)",
+  "dependency_lock": {
+    "schema_version": 1,
+    "python_target": "3.12",
+    "complete_transitive_lock": false,
+    "hashes_required": false,
+    "generated_by": "direct-pin-release-candidate",
+    "reason": "A complete transitive hash lock must be generated and verified in a connected Python 3.12 Linux environment before production attestation."
+  },
+  "automated_tests_discovered": 292,
+  "automated_tests_executed": 292,
+  "tests_passed": 288,
+  "tests_skipped": 4,
+  "tests_failed": 0,
+  "telegram_handlers": 416,
+  "telegram_handlers_source": "known_baseline_not_rebuilt_with_real_ptb",
+  "telegram_test_runtime": "offline_import_shim",
+  "line_coverage_percent": 17,
+  "critical_path_coverage_percent": 0,
+  "production_thresholds": {
+    "line_coverage_percent": 40,
+    "critical_path_coverage_percent": 85
+  },
+  "validation": {
+    "compile": true,
+    "pytest": true,
+    "coverage": true,
+    "critical_coverage": true,
+    "dependency_lock": true,
+    "dependency_boundaries": true,
+    "circular_imports": true,
+    "security_scan": true,
+    "offline_smoke": true,
+    "load_smoke": true,
+    "webapp_assets": true,
+    "javascript": true
+  },
+  "deferred_validation": {
+    "telegram_runtime_tests": {
+      "status": "not_attested",
+      "reason": "real python-telegram-bot is unavailable; JUnit used the offline test shim"
+    },
+    "ruff": {
+      "status": "not_attested",
+      "reason": "Ruff unavailable locally; Docker quality stage remains mandatory"
+    },
+    "bandit": {
+      "status": "not_attested",
+      "reason": "Bandit unavailable locally; Docker quality stage remains mandatory"
+    },
+    "mypy": {
+      "status": "not_attested",
+      "reason": "Mypy unavailable locally; Docker quality stage remains mandatory"
+    },
+    "dependency_hash_lock": {
+      "status": "not_attested",
+      "reason": "complete transitive hash lock requires a connected Python 3.12 Linux environment"
+    },
+    "docker_build_no_cache": {
+      "status": "not_attested",
+      "reason": "Docker engine unavailable in this environment"
+    },
+    "docker_image_digest": {
+      "status": "not_attested",
+      "reason": "image digest is recorded only after an immutable Docker build"
+    },
+    "postgres_integration": {
+      "status": "not_attested",
+      "reason": "TEST_DATABASE_URL unavailable"
+    },
+    "redis_integration": {
+      "status": "not_attested",
+      "reason": "TEST_REDIS_URL unavailable"
+    },
+    "telegram_staging": {
+      "status": "not_attested",
+      "reason": "real bot token/channel/domain unavailable"
+    },
+    "railway_load_and_rollback": {
+      "status": "not_attested",
+      "reason": "requires a deployed Railway staging service"
+    },
+    "overall_coverage_threshold": {
+      "status": "below_threshold",
+      "reason": "17% < 40%"
+    },
+    "critical_coverage_threshold": {
+      "status": "below_threshold",
+      "reason": "0% < 85%"
+    }
+  },
+  "artifacts": {
+    "junit": "quality-artifacts/junit.xml",
+    "coverage_xml": "quality-artifacts/coverage.xml",
+    "coverage_json": "quality-artifacts/coverage.json"
+  }
+}

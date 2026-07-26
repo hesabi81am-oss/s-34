@@ -1,0 +1,46 @@
+# Default Railway runtime build context.
+# Use a deny-list so newly added feature directories are included
+# automatically.  The previous root "*" allow-list could make a valid source
+# tree disappear from BuildKit's context and caused COPY modules to fail.
+.git
+.github
+.idea
+.vscode
+.pytest_cache
+.ruff_cache
+.audit-cache
+.coverage
+.venv
+venv
+dist
+quality-artifacts
+tests
+
+# CI/development inputs are preserved in the release ZIP but are not required
+# by the lightweight Railway runtime image.
+Dockerfile.quality
+Dockerfile.quality.dockerignore
+.pre-commit-config.yaml
+requirements-dev.in
+requirements-dev.txt
+requirements-dev.lock.txt
+pyproject.toml
+pytest.ini
+
+# Local/generated state must never enter the image.
+**/__pycache__/
+**/*.py[cod]
+**/*.sqlite*
+**/*.db
+**/*.log
+**/.DS_Store
+data/backups/**
+data/payment_receipts/**
+data/heartbeat.json
+data/metrics.json
+data/telegram-state.sqlite3
+
+# Generated release evidence is not needed by the Railway runtime image.
+QUALITY_PROOF.json
+RELEASE_MANIFEST.json
+SHA256SUMS.txt

@@ -1,0 +1,5 @@
+# Candidate development lock for Python 3.12.
+# Production dependencies are inherited from the production lock.
+-r requirements.lock.txt
+pytest==8.3.5
+coverage==7.13.3

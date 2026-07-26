@@ -1,0 +1,11 @@
+FROM python:3.12-slim-bookworm
+WORKDIR /app
+RUN apt-get update \
+ && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends nodejs \
+ && rm -rf /var/lib/apt/lists/*
+COPY requirements-dev.lock.txt requirements-dev.txt requirements.txt requirements.lock.txt ./
+RUN pip install --no-cache-dir --prefer-binary -r requirements-dev.lock.txt
+COPY . .
+RUN python -m compileall -q main.py bot.py config.py bot_runtime core modules services repositories handlers jobs ui scripts tests \
+ && node --version >/dev/null 2>&1
+CMD ["sh", "-lc", "python scripts/quality_gate.py --release-channel candidate --full-suite --candidate-line-threshold 13 --candidate-critical-threshold 75 && node scripts/check_miniapp_js.js && python scripts/build_release.py --outer /tmp/SENTINEL_QUALITY_VERIFIED.zip && python scripts/release_gate.py --container-quality"]

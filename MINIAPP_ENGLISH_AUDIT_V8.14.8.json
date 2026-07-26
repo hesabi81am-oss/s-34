@@ -1,0 +1,16 @@
+{
+  "version": "8.14.8",
+  "mode": "english",
+  "engine": "system Chromium via Playwright",
+  "primary_pages": ["home", "signals", "risk", "journal", "more"],
+  "feature_surfaces": [
+    "settings", "tradeCenter", "market", "calculator", "notifications",
+    "feed", "journal-route", "vip", "orders", "calendar", "support",
+    "search", "track", "revisions", "admin", "admin-signal",
+    "admin-signal-jobs", "admin-tickets", "admin-announcement",
+    "campaigns", "admin-platform"
+  ],
+  "scanned_attributes": ["visible text", "aria-label", "placeholder", "title", "alt"],
+  "unexpected_persian_occurrences": 0,
+  "status": "passed"
+}
